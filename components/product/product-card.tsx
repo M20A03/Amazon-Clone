@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Star, ShoppingCart } from "lucide-react";
@@ -19,15 +19,16 @@ export function ProductCard({
 }) {
   const { addToCart, currency } = useAppState();
   const [isAdding, setIsAdding] = useState(false);
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (feedbackTimer.current !== null) clearTimeout(feedbackTimer.current); }, []);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
+    addToCart(product, 1);
     setIsAdding(true);
-    setTimeout(() => {
-      addToCart(product, 1);
-      setIsAdding(false);
-    }, 250);
+    if (feedbackTimer.current !== null) clearTimeout(feedbackTimer.current);
+    feedbackTimer.current = setTimeout(() => setIsAdding(false), 250);
   };
 
   const discountPercent = product.originalPrice
@@ -38,7 +39,7 @@ export function ProductCard({
   const [imgSrc, setImgSrc] = useState(product.image);
 
   return (
-    <div className="spatial-card group bg-surface rounded-xl border border-border/80 hover:border-amazon-amber/60 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden p-2.5 sm:p-4 relative">
+    <div className="spatial-card group bg-surface rounded-xl border border-border/80 hover:border-amazon-amber/60 hover:shadow-md transition-colors duration-200 flex flex-col justify-between overflow-hidden p-2.5 sm:p-4 relative">
       <div>
         {/* Badges Bar */}
         <div className="flex items-center gap-1 mb-1.5 sm:mb-2 min-h-[20px] sm:min-h-[24px] flex-wrap spatial-pop">
@@ -73,7 +74,7 @@ export function ProductCard({
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             priority={priority}
             onError={() => setImgSrc("/amzn17.webp")}
-            className="object-contain p-1.5 sm:p-2 group-hover:scale-105 transition-transform duration-300"
+            className="object-contain p-1.5 sm:p-2 group-hover:scale-[1.035] transition-transform duration-500"
           />
         </Link>
 
