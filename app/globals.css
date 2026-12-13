@@ -307,3 +307,15 @@ body {
   }
 }
 
+
+/* Avoid expensive decorative effects on touch devices. */
+@media (hover: none), (pointer: coarse) {
+  .spatial-card, .spatial-pop { transform: none !important; }
+  .spatial-card::after, .sparkle-particle { display: none; }
+  .glass-visionos { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .spatial-card, .spatial-pop { transform: none !important; transition: none !important; }
+  .sparkle-particle { display: none; animation: none; }
+}
