@@ -325,3 +325,12 @@ body {
  @media(hover:hover) and (pointer:fine){.spatial-card a.spatial-pop img{transition:scale .5s cubic-bezier(.2,.75,.25,1)}.spatial-card a.spatial-pop:hover img{scale:1.045}.spatial-card button:active:not(:disabled){scale:.98}}
  @supports(animation-timeline:view()){.product-grid>.spatial-card{animation:shop-card-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 65%}@keyframes shop-card-arrive{from{opacity:.75;translate:0 12px}to{opacity:1;translate:0 0}}}
 }
+
+/* Catalog-first commerce: reduce decoration, give products more breathing room. */
+.product-grid{gap:clamp(10px,1.4vw,22px)}
+.spatial-card{border-radius:8px;box-shadow:none;transform-style:flat}
+.spatial-card::after,.sparkle-particle{display:none!important}
+.spatial-card:hover{box-shadow:0 6px 20px #00000012;transform:none}
+.spatial-card .spatial-pop{transform:none!important}
+.spatial-card h3{font-size:clamp(.85rem,1vw,1rem);line-height:1.4;font-weight:600}
+.spatial-card a:focus-visible{outline:2px solid var(--color-amazon-link);outline-offset:3px}
