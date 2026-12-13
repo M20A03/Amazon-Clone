@@ -26,7 +26,7 @@ export function CartItemRow({ item }: { item: CartItemType }) {
       </div>
 
       {/* Details */}
-      <div className="flex-1 flex flex-col justify-between">
+      <div className="flex-1 min-w-0 flex flex-col justify-between">
         <div>
           <h4 className="font-medium text-text-primary line-clamp-2 text-xs leading-snug">
             {item.product.title}
@@ -42,21 +42,22 @@ export function CartItemRow({ item }: { item: CartItemType }) {
         </div>
 
         {/* Actions */}
-        <div className="flex items-center justify-between mt-2 pt-1">
+        <div className="flex flex-wrap gap-2 items-center justify-between mt-2 pt-1">
           {/* Quantity Selector */}
           <div className="flex items-center border border-border rounded bg-surface-secondary">
             <button
               onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
-              className="px-2 py-0.5 text-xs text-text-secondary hover:bg-border/40 font-bold"
+              className="min-w-11 min-h-11 px-2 text-xs text-text-secondary hover:bg-border/40 font-bold focus-visible:ring-2 focus-visible:ring-primary"
               aria-label="Decrease quantity"
             >
               -
             </button>
-            <span className="px-2 text-xs font-semibold">{item.quantity}</span>
+            <span aria-live="polite" aria-label={`Quantity ${item.quantity}`} className="px-2 text-xs font-semibold tabular-nums">{item.quantity}</span>
             <button
               onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
-              className="px-2 py-0.5 text-xs text-text-secondary hover:bg-border/40 font-bold"
+              className="min-w-11 min-h-11 px-2 text-xs text-text-secondary hover:bg-border/40 font-bold focus-visible:ring-2 focus-visible:ring-primary"
               aria-label="Increase quantity"
+              disabled={!item.product.inStock}
             >
               +
             </button>
@@ -64,7 +65,7 @@ export function CartItemRow({ item }: { item: CartItemType }) {
 
           <button
             onClick={() => removeFromCart(item.product.id)}
-            className="text-xs text-text-muted hover:text-status-error flex items-center gap-1 transition-colors"
+            className="min-h-11 text-xs text-text-muted hover:text-status-error flex items-center gap-1 transition-colors"
             aria-label={`Remove ${item.product.title} from cart`}
           >
             <Trash2 className="w-3.5 h-3.5" />
